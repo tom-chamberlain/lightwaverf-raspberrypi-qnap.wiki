@@ -36,43 +36,43 @@ There are three XML files:
 The spring-beans.xml configures the application.
 
 `<property name="timesToTurnEverythingOff">`
-		`<list>`
-			`<value>13:00</value>`
-			`<value>09:00</value>`
-			`<value>23:50</value>`
-			`<value>04:00</value>`
-		`</list>`
+    `<list>`
+      `<value>13:00</value>`
+      `<value>09:00</value>`
+      `<value>23:50</value>`
+      `<value>04:00</value>`
+    `</list>`
 
 This list contains times where anything scheduled will be turned off. For example, if you want to make sure that nothing is left on in your home after midnight. Times can be added or removed.
 
 `<property name="itemsToPerformAtRandomTimes">`
-		`<list>`
-			`<bean class="tom.lightwaverf.model.RandomItem">`
-				`<property name="fromTime" value="01:00"/>`
-				`<property name="endTime" value="02:00"/>`
-				`<property name="device" ref="downstairsHallLights"/>`
-				`<property name="function" ref="6high"/>`
-			`</bean>`
+  `<list>`
+    `<bean class="tom.lightwaverf.model.RandomItem">`
+      `<property name="fromTime" value="01:00"/>`
+      `<property name="endTime" value="02:00"/>`
+      `<property name="device" ref="downstairsHallLights"/>`
+      `<property name="function" ref="6high"/>`
+    `</bean>`
 
 Add new beans to this list, to create a random event. For example, in the above event, every night the code will decide a random time between 01:00 and 02:00, and a random amount of time between 1 and 5 minutes to leave the function on. This gives an idea someone in the house is turning on/off lights at random times during the night.
 
 All items in any of these lists can be removed to leave just <list></list> if no random items or all off times are wanted.
 
 `<property name="itemsToSchedule">`
-`			<list>`
-`			 	<bean class="tom.lightwaverf.model.ScheduledItem">`
-					`<property name="startTime" value="07:00"/>`
-					`<property name="endTime" value="07:30"/>`
-				`	<property name="function" ref="1low"/>`
-			`		<property name="device" ref="bedroomLights"/>`
-		`		</bean>`
+ `			<list>`
+  `			 	<bean class="tom.lightwaverf.model.ScheduledItem">`
+   					`<property name="startTime" value="07:00"/>`
+   					`<property name="endTime" value="07:30"/>`
+   				`	<property name="function" ref="1low"/>`
+   			`		<property name="device" ref="bedroomLights"/>`
+  		`		</bean>`
 	`			`
-`				<bean class="tom.lightwaverf.model.ScheduledItem">`
-					`<property name="startTime" value="17:30"/>`
-					`<property name="delayStartTimeToSunsetIfSunNotSet" value="true"/>`
-					`<property name="function" ref="1high"/>`
-					`<property name="device" ref="livingRoomCeilingLights"/>`
-				`</bean>`
+  `				<bean class="tom.lightwaverf.model.ScheduledItem">`
+   					`<property name="startTime" value="17:30"/>`
+   					`<property name="delayStartTimeToSunsetIfSunNotSet" value="true"/>`
+   					`<property name="function" ref="1high"/>`
+   					`<property name="device" ref="livingRoomCeilingLights"/>`
+  				`</bean>`
 				
 This list contains all Devices and Functions that are to be scheduled. The first example turns on the bedroom lights at 7AM and off at 7:30AM. You can omit the end time if the device is not to turn off (i.e. because another schedule is setting it brighter in half an hours time).
 
