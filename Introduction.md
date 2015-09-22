@@ -4,9 +4,9 @@ This code currently sits on my QNAP and controls the lights and sockets in my ho
 
 ## Installation
 
-Clone the code and import it into Eclipse. Export the project as a runnable jar and copy the jar produced to your qnap or raspberry pi.
+Clone the code and import it into Eclipse as an existing maven project. Export the project as a runnable jar and copy the jar produced to your qnap or raspberry pi.
 
-Run the jar using nohup (or screen if QNAP), so that the program does not terminate when you quit terminal.
+Run the jar using nohup (or screen if using QNAP), so that the program does not terminate when you quit terminal.
 
 e.g. $> nohup java -jar lightwaverf.jar >> lightwaverf.log &
 
