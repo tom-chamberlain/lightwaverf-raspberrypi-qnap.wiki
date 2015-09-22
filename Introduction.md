@@ -36,23 +36,23 @@ There are three XML files:
 The spring-beans.xml configures the application.
 
 `<property name="timesToTurnEverythingOff">`
-`		<list>`
-`			<value>13:00</value>`
-`			<value>09:00</value>`
-`			<value>23:50</value>`
-`			<value>04:00</value>`
-`		</list>`
+		`<list>`
+			`<value>13:00</value>`
+			`<value>09:00</value>`
+			`<value>23:50</value>`
+			`<value>04:00</value>`
+		`</list>`
 
 This list contains times where anything scheduled will be turned off. For example, if you want to make sure that nothing is left on in your home after midnight. Times can be added or removed.
 
 `<property name="itemsToPerformAtRandomTimes">`
-	`	<list>`
-		`	<bean class="tom.lightwaverf.model.RandomItem">`
-			`	<property name="fromTime" value="01:00"/>`
+		`<list>`
+			`<bean class="tom.lightwaverf.model.RandomItem">`
+				`<property name="fromTime" value="01:00"/>`
 				`<property name="endTime" value="02:00"/>`
 				`<property name="device" ref="downstairsHallLights"/>`
 				`<property name="function" ref="6high"/>`
-`			</bean>`
+			`</bean>`
 
 Add new beans to this list, to create a random event. For example, in the above event, every night the code will decide a random time between 01:00 and 02:00, and a random amount of time between 1 and 5 minutes to leave the function on. This gives an idea someone in the house is turning on/off lights at random times during the night.
 
