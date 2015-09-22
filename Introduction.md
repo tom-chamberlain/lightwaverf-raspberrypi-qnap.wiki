@@ -22,9 +22,9 @@ There are three XML files:
 
 * device-beans.xml - These contain every device in your lightwaveRF home, and the code that represents it. For example:
 
-	<bean id="livingRoomCeilingLights" class="tom.lightwaverf.model.Device">
+	`<bean id="livingRoomCeilingLights" class="tom.lightwaverf.model.Device">
 		<property name="code" value="R1D1"/>
 		<property name="name" value="livingRoomCeilingLights"/>
-	</bean>
+	</bean>`
 
 asfasf
